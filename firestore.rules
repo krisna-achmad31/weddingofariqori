@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rsvp/{entry} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if request.resource.data.keys().hasAll(['nama', 'ucapan', 'kehadiran', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['nama', 'ucapan', 'kehadiran', 'createdAt'])
+        && request.resource.data.nama is string
+        && request.resource.data.nama.size() > 0
+        && request.resource.data.nama.size() <= 100
+        && request.resource.data.ucapan is string
+        && request.resource.data.ucapan.size() <= 2000
+        && request.resource.data.kehadiran in ['Hadir', 'Tidak Hadir']
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

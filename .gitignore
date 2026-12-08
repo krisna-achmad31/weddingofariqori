@@ -1,0 +1,9 @@
+*.log
+node_modules/
+dist/
+.netlify/
+.env
+.env.*
+!.env.example
+assets/photo-review.jpg
+assets/photos/Pre-Qoir-??.jpg
